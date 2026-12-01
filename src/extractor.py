@@ -33,6 +33,15 @@ DATASET_HEADS = {
     "cohort", "samples", "sequences", "series", "logs", "database",
 }
 
+
+GENERIC_TERMS = {
+    "method", "methods", "model", "models", "approach", "approaches",
+    "data", "dataset", "datasets", "framework", "system", "technique",
+    "analysis", "results", "study", "paper", "work", "problem",
+}
+
+
+
 LIMITATION_KEYWORDS = [
     "limitation", "future work", "however", "drawback",
     "challenge", "lack of", "remains open", "bottleneck",
@@ -42,6 +51,9 @@ LIMITATION_KEYWORDS = [
 def _clean_phrase(phrase: str) -> str:
     """Strips leading articles/pronouns and normalizes common acronyms."""
     cleaned = re.sub(r"^(a|an|the|this|these|our|their|such|novel|proposed)\s+", "", phrase.lower()).strip()
+    if cleaned in GENERIC_TERMS:
+        return ""
+
     if cleaned in NORMALIZE_MAP:
         return NORMALIZE_MAP[cleaned]
     return cleaned.title() if len(cleaned) > 4 else cleaned.upper()
