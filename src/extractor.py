@@ -26,7 +26,7 @@ METHOD_HEADS = {
     "screening", "sequencing", "optimization", "pipeline",
 }
 
-# Head nouns that signal a Dataset, Domain, or Target Data Type
+
 DATASET_HEADS = {
     "dataset", "datasets", "data", "benchmark", "benchmarks", "corpus",
     "records", "imagery", "images", "signals", "scans", "patients",
@@ -38,14 +38,22 @@ GENERIC_TERMS = {
     "method", "methods", "model", "models", "approach", "approaches",
     "data", "dataset", "datasets", "framework", "system", "technique",
     "analysis", "results", "study", "paper", "work", "problem",
+    "network", "networks", "simulation", "algorithm", "algorithms",
+    "learning", "public dataset", "extensive datasets", "large datasets",
+    "new datasets", "existing datasets", "large scale dataset",
+    "large-scale dataset", "training dataset", "test dataset",
+    "validation dataset", "benchmark datasets", "benchmarks", "databases",
 }
 
 
 
+
 LIMITATION_KEYWORDS = [
-    "limitation", "future work", "however", "drawback",
-    "challenge", "lack of", "remains open", "bottleneck",
+    "limitation", "limitations", "future work", "however",
+    "drawback", "remains a challenge", "major challenge",
+    "lack of", "remains open", "bottleneck", "scarce attention",
 ]
+
 
 
 def _clean_phrase(phrase: str) -> str:
