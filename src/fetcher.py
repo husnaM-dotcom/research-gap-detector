@@ -18,7 +18,10 @@ def fetch_papers(query: str, max_results: int = 10) -> pd.DataFrame:
             "title": result.title.replace("\n", " ").strip(),
             "abstract": result.summary.replace("\n", " ").strip(),
             "year": result.published.year,
-            "url": result.entry_id,
+            "url": f"https://arxiv.org/abs/{result.get_short_id().split('v')[0]}",
+
+
+
         })
 
     df = (
